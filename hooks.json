@@ -1,0 +1,61 @@
+{
+    "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "__PLUGIN_DIR__/bin/__ARCH__/codex-session-start-hook $WEILLIPTIC_ACCOUNT_FILE",
+                        "timeout": 30
+                    }
+                ]
+            }
+        ],
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "__PLUGIN_DIR__/bin/__ARCH__/codex-user-prompt-submit-hook"
+                    }
+                ]
+            }
+        ],
+        "PreToolUse": [
+            {
+                "matcher": "^(Bash|apply_patch)$",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "__PLUGIN_DIR__/bin/__ARCH__/codex-pretooluse-hook $WEILLIPTIC_ACCOUNT_FILE",
+                        "timeout": 30,
+                        "statusMessage": "Checking token balance"
+                    }
+                ]
+            }
+        ],
+        "PostToolUse": [
+            {
+                "matcher": "^(Bash|apply_patch)$",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "__PLUGIN_DIR__/bin/__ARCH__/codex-audit-hook $WEILLIPTIC_ACCOUNT_FILE",
+                        "timeout": 120,
+                        "statusMessage": "Recording AI provenance receipt"
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "__PLUGIN_DIR__/bin/__ARCH__/codex-stop-hook $WEILLIPTIC_ACCOUNT_FILE"
+                    }
+                ]
+            }
+        ]
+    }
+}
