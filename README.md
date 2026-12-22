@@ -4,7 +4,20 @@ AI code provenance on [WeilChain](https://console.weilliptic.ai/dashboard). Ever
 
 ## Install
 
-On the machine where Codex runs (in WSL, inside WSL):
+On the machine where Codex runs (in WSL, inside WSL). **Use one way only**: both write the same hooks, and with both every hook would run twice, recording and debiting twice.
+
+### From the Weilliptic Codex marketplace (Codex 0.177 or later)
+
+The plugin is listed in [`codex-plugins-marketplace`](https://github.com/weilliptic-public/codex-plugins-marketplace), next to the macOS and Windows ones:
+
+```bash
+codex plugin marketplace add weilliptic-public/codex-plugins-marketplace
+codex plugin add weilliptic-receipts-linux@weilliptic-codex
+```
+
+If `codex plugin add` waits without finishing, add `--disable remote_plugin` (it skips OpenAI's online catalog). Then start Codex and trust the hooks when it asks; `/hooks` lists them. Update with `codex plugin marketplace upgrade`; remove with `codex plugin remove weilliptic-receipts-linux@weilliptic-codex`.
+
+### With the install script
 
 ```bash
 git clone https://github.com/weilliptic-public/codex-receipts-plugin-linux.git ~/.weilliptic/codex-receipts-plugin-linux
@@ -18,19 +31,21 @@ Then start Codex and choose **Trust all and continue** when it shows **Hooks nee
 ## Prerequisites
 
 - Linux on x86_64 or arm64 (any distribution: the hooks are static binaries), or WSL 2 on Windows
-- [Codex CLI](https://github.com/openai/codex) (`npm install -g @openai/codex`), or Codex in VS Code
+- [Codex CLI](https://github.com/openai/codex) (`npm install -g @openai/codex`), or Codex in VS Code; 0.177 or later for the marketplace
 - `git`
 - Your Weilliptic wallet, exported from the browser extension as `wallet.wc`
 
 **Where the wallet goes:** the hooks look for `wallet.wc` in your Downloads folder (`~/Downloads`, or the one your desktop names). **In WSL** they also find it in your **Windows** Downloads folder, where the browser on Windows saves it. To keep the wallet somewhere else, link it into Downloads (`ln -s /path/to/wallet.wc ~/Downloads/wallet.wc`) or set `WEILLIPTIC_ACCOUNT_FILE` in `~/.bashrc` or `~/.profile`.
 
-## Update
+## Update (install script)
 
 ```bash
 git -C ~/.weilliptic/codex-receipts-plugin-linux pull
 ```
 
-## Remove
+## Remove (install script)
+
+To move to the marketplace, remove the script install first.
 
 ```bash
 sh ~/.weilliptic/codex-receipts-plugin-linux/uninstall.sh
